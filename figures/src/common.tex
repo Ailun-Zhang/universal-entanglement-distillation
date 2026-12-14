@@ -1,0 +1,28 @@
+% Computer Modern at the final PRL column width. One coordinate unit = 1 pt.
+\documentclass[tikz,border=0.75pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{blue}{HTML}{0071BC}
+\definecolor{navy}{HTML}{004E90}
+\definecolor{red}{HTML}{D94800}
+\definecolor{teal}{HTML}{008456}
+\definecolor{gray}{HTML}{66686C}
+\definecolor{mist}{HTML}{E9ECF0}
+\definecolor{ochre}{HTML}{E69F00}
+\newcommand{\regular}{\fontsize{9}{10}\selectfont}
+\newcommand{\sml}{\fontsize{8}{9}\selectfont}
+\newcommand{\tinylabel}{\fontsize{7.25}{8}\selectfont}
+\tikzset{tick/.style={line width=.47pt},trace/.style={line width=1.17pt},
+ curve/.style={line width=.9pt,line join=round,line cap=round},
+ guide/.style={line width=.53pt,dash pattern=on 2.6pt off 2.1pt},
+ thinaxis/.style={line width=.6pt},
+ dot/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=4.4pt,draw=none},
+ open/.style={circle,inner sep=0pt,outer sep=0pt,minimum size=4.2pt,line width=.85pt,fill=white},
+ mark/.style={line width=1.1pt},
+ flow/.style={-{Stealth[length=4pt,width=3.2pt]},line width=.62pt},
+ every node/.style={inner sep=1pt,outer sep=0pt}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\regular,line join=round,line cap=round]

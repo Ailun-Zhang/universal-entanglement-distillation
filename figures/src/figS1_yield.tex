@@ -1,0 +1,41 @@
+\input{common.tex}
+\path[use as bounding box](-2,0) rectangle (245,161);
+\begin{scope}[shift={(34,26)}]
+ \foreach \v/\txt in {0/0,0.2/0.2,0.4/0.4,0.6/0.6,0.8/0.8}{
+  \draw[tick] (-2.5,142*\v)--(0,142*\v);
+  \node[left,font=\sml] at (-2.7,142*\v) {$\txt$};
+ }
+ \foreach \power/\txt in {4/16,6/64,8/256,10/1024,12/4096,14/16384}{
+  \draw[tick] (4+19.5*\power-78,0)--++(0,-2.7);
+  \node[below,font=\sml] at (4+19.5*\power-78,-2.8) {$\txt$};
+ }
+ \foreach \power in {5,7,9,11,13}{
+  \draw[tick] (4+19.5*\power-78,0)--++(0,-1.7);
+ }
+ \draw[thinaxis] (0,130)--(0,0)--(205,0);
+ \node[rotate=90] at (-24.5,64){Bell pairs per site $r/N$};
+ \node at (102,-20.2){input pairs $N$};
+ \draw[guide,gray] (0,121.92)--(205,121.92);
+ \node[anchor=south west,font=\sml] at (4,122){$1-h_2(p)$};
+ \input{length-curves.tex}
+ \node[red,anchor=west,font=\sml] at (3,98) {upper bound};
+ \draw[red,flow] (43,94)--(58,80);
+ \node[blue,anchor=west,font=\sml] at (60,43) {unknown $\ell,p$};
+ \draw[flow,blue] (65,49)--(63.8,61);
+ \begin{scope}[shift={(121,20)}]
+   \draw[thinaxis] (0,40)--(0,0)--(79,0);
+   \foreach \val in {10,15,20}{
+     \draw[tick] (-2,2.5*\val-20)--(0,2.5*\val-20);
+     \node[left,font=\tinylabel] at (-2,2.5*\val-20) {$\val$};
+   }
+   \foreach \power/\txt in {6/64,10/1024,14/16384}{
+     \draw[tick] (3+9*\power-54,0)--++(0,-2.1);
+     \node[below,font=\tinylabel] at (3+9*\power-54,-2.3) {$\txt$};
+   }
+   \node[anchor=west,font=\sml] at (2,44){gap (pairs)};
+   \input{length-gap.tex}
+   \draw[line width=.75pt,red] (39,17.5) circle (3.3pt);
+ \end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

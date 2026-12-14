@@ -1,0 +1,89 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.91in,bottom=.84in,headheight=14pt,headsep=15pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152C3A}
+\definecolor{teal}{HTML}{096791}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={How a one-event offset changes the Bell score},pdfauthor={}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}ARCHIVED BELL RECORDS}
+\fancyhead[R]{\sffamily\small\color{ink}Retrospective timing control}
+\fancyfoot[L]{\sffamily\small\color{ink}Munich event-ready data \enspace $\cdot$ \enspace April and June 2016}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\newcommand{\topic}[1]{\smallskip\par{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\urlref}[2]{\href{https://doi.org/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\LARGE\color{ink}How a one-event offset changes the Bell score\par}
+\smallskip
+In two event-ready Bell tests, the sign of a central Bell-state measurement specified the expected correlation between the remote outcomes. We reanalyze the public records of Rosenfeld \emph{et al.}~[1,2]. When each event is assigned the previous accepted event's sign, the game score falls from 2.220 to 1.160 in April and from 2.100 to 1.084 in June. Both stations' settings and outcomes stay fixed. Only the association of a recorded classical sign with its target is changed.
+
+\topic{Experiment and comparison.}
+The herald \(s_t=+1\) or \(-1\) denotes the recorded preparation \(\Psi^+\) or \(\Psi^-\). Index the accepted rows in each run by \(t=0,\ldots,n-1\). Let \(a_t,b_t\) be the two binary settings, and let \(P_t=(-1)^{x_t+y_t}\) be the product of the two recorded result signs. The spin directions are \(0^\circ,90^\circ\) at the first site and \(-45^\circ,+45^\circ\) at the second. In the conventions of the published outcome tables [1], define
+\[
+ C_t(h)=
+ \begin{cases}
+ -P_t,&a_t=0,\\
+ s_{t-h}(2b_t-1)P_t,&a_t=1,
+ \end{cases}
+ \qquad
+ S_h=\frac4{n-14}\sum_{t=14}^{n-1} C_t(h).
+\]
+The same targets are scored at every \(h=0,\ldots,14\), with no wrapping or cross-run link. Offset one has median separation 20.49 seconds in April and 46.26 seconds in June. It counts accepted events with unequal elapsed times. \(S_h\) is four times the mean signed score, equivalent to eight times the win fraction minus four.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/alignment.pdf}
+
+\begin{minipage}{.99\linewidth}
+\footnotesize
+\textbf{Figure 1.} (a) The blue band marks synchronous assignment. The dashed line is the local mean bound for the ideal uniform-setting game. (b) A separate calculation retains the correct herald at both times. Each point is a two-time product minus its order reference, in units of its conditional standard deviation. Gray marks one such deviation. The offsets in (a) and the lags in (b) have different meanings. Points are displaced slightly for legibility.
+\end{minipage}
+\end{center}
+
+\topic{Interpretation.}
+At all 14 earlier offsets the score remains below 1.168 in April and 1.119 in June. The change is concentrated in the sign-sensitive setting, as required by the score definition. The other setting is an internal control. These are comparisons of the stored records. They do not establish a new Bell-test significance level.
+
+The reported experiment supplied the classical sign at each event. This control illustrates the need for correct label alignment. It does not demonstrate activation from individually separable emissions, the detection of an unknown source delay, or a gain in distilled entanglement. Testing correlations between different emissions requires a separate statistic, such as panel (b).
+\newpage
+{\sffamily\bfseries\Large\color{ink}Validation and the two-time control\par}
+
+\topic{Record selection.}
+The archive contains 10,201 and 10,202 accepted pair rows. We check each against the original laboratory indices and retain their chronological order. In a separate validation calculation we follow the paper's quota of 5,000 events per herald per run. The 64 outcome cells of Tables S8 and S10 are reproduced exactly. The quota and timing samples have different denominators.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Run & Published wins & Common targets & \(S_0\) & \(S_1\) & \(\max_{1\le h\le14}S_h\)\\
+\midrule
+April & \(3{,}876+3{,}899=7{,}775\) & 10,187 & 2.219692 & 1.160302 & 1.167370\\
+June  & \(3{,}788+3{,}838=7{,}626\) & 10,188 & 2.099725 & 1.083628 & 1.118963\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the published quota alone, repeating the offset calculation with the first 14 rows reserved gives \(S_0,S_1=(2.219908,1.165632)\) and \((2.099740,1.084719)\), respectively. The paper's separately normalized correlators need not equal four times a finite-sample signed average.
+
+\topic{Two-time products.}
+With the correct herald throughout, let \(E_h=\{(i,j):j=i+h,\ a_i=a_j=1\}\), using all accepted rows within a run. Set
+\[
+ R_h=\sum_{(i,j)\in E_h}C_i(0)C_j(0),\qquad
+ T_h=\frac{2R_h}{|E_h|}.
+\]
+At the nominal spin angles a uniform random second setting and the sign \(2b-1\) select the transverse Pauli component, with a factor \(1/\sqrt2\). The factor two in \(T_h\) compensates for the two projections under the ideal measurement model. The raw records do not directly measure \(X\otimes X\) on every pair.
+
+For a descriptive order reference, hold fixed all time stamps, settings, heralds and the sign counts in every stratum \(g=(s,a=1,b)\) of each run. Consider the product of uniform permutations of signs within the strata. No random permutations need to be drawn. With \(n_g^+\) and \(n_g^-\) signs of each kind, the mean of a product on \(k\) distinct sites of the same stratum is
+\[
+ m_g(k)=\binom{n_g^++n_g^-}k^{-1}
+ \sum_{l=0}^k(-1)^l\binom{n_g^-}l\binom{n_g^+}{k-l}.
+\]
+For a list of distinct sites multiply these moments over their strata. This determines the mean of \(R_h\). For \(R_h^2\), take ordered pairs of edges. A repeated edge contributes one. Two neighboring edges with the same lag share one endpoint, whose squared sign is one. All other edge pairs use four distinct sites. Grouping by the endpoint strata gives the conditional mean and variance exactly.
+
+At lag eight, \(T_8\) is 0.59548 in April and 0.54904 in June. The two reference means are 0.59041 and 0.54612. The strongest absolute deviations across the 14 lags are 1.68 and 2.25 conditional standard deviations or less. The appreciable uncentered products can therefore arise in the presence of nonzero single-time means. This descriptive comparison neither proves independence nor identifies a phase-drift mechanism.
+
+\topic{Reproduction.}
+The accompanying Python script validates archive digests and event rows and reconstructs the plotted quantities. It requires no third-party library. Only the optional plotting step uses Matplotlib. No raw experimental files accompany this note.
+
+\smallskip\hrule\smallskip
+{\small
+[1] W. Rosenfeld \emph{et al.}, \urlref{10.1103/PhysRevLett.119.010402}{Phys. Rev. Lett. \textbf{119}, 010402 (2017)}. The \href{https://arxiv.org/abs/1611.04604v2}{supplement}, Tables S8--S11, gives the validation counts.\par
+[2] W. Rosenfeld \emph{et al.}, \urlref{10.5281/zenodo.22936124}{archived event-ready Bell-test data}, Zenodo, v1 (2026), DOI 10.5281/zenodo.22936124.\par}
+\end{document}

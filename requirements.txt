@@ -1,0 +1,2 @@
+# Exact environment used to generate the archived tables (Python 3.12.13).
+numpy==2.5.1

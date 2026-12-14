@@ -1,0 +1,14 @@
+quantity,lower,upper
+clean_group,0.0982330705695,0.0982330705696
+emitting_group,0.1052781244974,0.1052781244975
+seven_or_more,,0.5168744096372
+first_packet,0.3182893376372,
+without_group_report1,,0.0443766251714
+base_joint18,0.9945631090542,
+pilot_joint72,0.9952132261813,
+delay_pilot_joint4680,0.9907462367179,
+delay_group_mean,,1.9242650402428
+fixed_schedule_expected_group_frames,,2.9844228915978
+fixed_schedule_bit_joint1,,0.9316101187640
+fixed_schedule_bit_joint72,,0.4365694669122
+pilot_joint72_bit_at_0.136,0.9928451319176,

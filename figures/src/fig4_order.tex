@@ -1,0 +1,35 @@
+\input{common.tex}
+\path[use as bounding box](-1,-2) rectangle (247,159);
+\begin{scope}[shift={(31,27)}]
+ \foreach \w in {256,384,512,640,768}{
+    \pgfmathsetmacro{\xx}{104+\w*.325-166.4}
+    \draw[tick] (\xx,0)--++(0,-2.6);
+    \node[below,font=\sml] at (\xx,-2.9){$\w$};}
+ \foreach \v in {0,5,10,15,20,25}{
+    \draw[tick] (0,4.85*\v)--++(-2.6,0);
+    \node[left,font=\sml] at (-2.8,4.85*\v){$\v$};}
+ \input{weights.tex}
+ \draw[thinaxis] (0,126)--(0,0)--(209,0);
+ \node[rotate=90] at (-21,64){probability $(\times 10^{-3})$};
+ \node at (105,-20){number of negative signs $w$};
+ \node[font=\sml,blue,anchor=west] at (10,39){delay 8};
+ \draw[flow,blue] (35,35)--(53,9.2);
+ \node[font=\sml,red,anchor=east] at (82,79){independent};
+ \draw[flow,red] (83,78)--(98,73);
+ \node[font=\tinylabel,teal,anchor=east] at (74,26){434};
+ \node[font=\tinylabel,teal,anchor=west] at (135,26){590};
+ \begin{scope}[shift={(148,67)}]
+  \draw[thinaxis] (0,46)--(0,0)--(56,0);
+  \foreach \x in {0,3,7}{
+   \draw[tick] (4+6.8*\x,0)--++(0,-2);
+   \node[below,font=\tinylabel] at (4+6.8*\x,-2){$\x$};}
+  \foreach \y in {799,803,806}{
+   \draw[tick] (0,4+5*\y-3995)--++(-2,0);
+   \node[left,font=\tinylabel] at (-2,4+5*\y-3995){$\y$};}
+  \input{robust.tex}
+  \node[font=\sml] at (25,53){known optimum};
+  \node[font=\sml] at (25,-17){$-\log_2\lambda$};
+ \end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

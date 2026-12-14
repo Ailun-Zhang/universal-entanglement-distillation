@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the results and indicate the software version used."
+title: "The Quantum Memory Cost of Universal Entanglement Distillation — code, data and proofs"
+type: software
+version: "1.0.0"
+date-released: "2026-12-14"
+authors:
+  - family-names: Zhang
+    given-names: Alan
+    orcid: "https://orcid.org/0009-0000-1187-0755"
+    affiliation: "McMaster University and Perimeter Institute for Theoretical Physics"
+license: MIT
+repository-code: "https://github.com/Ailun-Zhang/universal-entanglement-distillation"
+url: "https://doi.org/10.5281/zenodo.25188344"
+keywords:
+  - entanglement distillation
+  - quantum memory
+  - stationary quantum sources
+  - quantum channels with memory
+  - quantum error correction
+  - finite blocklength
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "The Quantum Memory Cost of Universal Entanglement Distillation"
+  authors:
+    - family-names: Zhang
+      given-names: Alan
+      orcid: "https://orcid.org/0009-0000-1187-0755"
+  year: 2026
+  version: "1"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25188344"
+  url: "https://doi.org/10.5281/zenodo.25188344"

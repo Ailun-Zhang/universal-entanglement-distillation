@@ -1,0 +1,52 @@
+{
+  "article_doi": "10.1103/PhysRevLett.119.010402",
+  "data_doi": "10.5281/zenodo.22936124",
+  "max_offset": 14,
+  "runs": [
+    {
+      "accepted_events": 10201,
+      "aligned_S": "2.2196917640",
+      "first_accepted_utc": "2016-04-15T14:19:57.751Z",
+      "lab1_records": 10218,
+      "lab2_records": 10248,
+      "last_accepted_utc": "2016-04-19T07:03:43.045Z",
+      "max_lab_clock_offset_ms": 79,
+      "max_previous_S": "1.1673701777",
+      "max_previous_offset": 14,
+      "md5": "53544819317d4dcfbe5c63e039a8aa38",
+      "previous_S": "1.1603023461",
+      "published_cells_reproduced": 32,
+      "published_subset": 10000,
+      "published_subset_game_score": "2.2200000000",
+      "published_wins_Psi_minus": 3899,
+      "published_wins_Psi_plus": 3876,
+      "published_wins_both": 7775,
+      "run": "2016-04-15",
+      "sha256": "da9e1125034e5e61a177ae1796f6362ab312bbfbc5947aeec0b09a85e67b8656",
+      "zip": "Bell_2016-04-15.zip"
+    },
+    {
+      "accepted_events": 10202,
+      "aligned_S": "2.0997251669",
+      "first_accepted_utc": "2016-06-14T15:13:05.356Z",
+      "lab1_records": 10534,
+      "lab2_records": 10673,
+      "last_accepted_utc": "2016-06-24T06:37:40.536Z",
+      "max_lab_clock_offset_ms": 79,
+      "max_previous_S": "1.1189634865",
+      "max_previous_offset": 7,
+      "md5": "030ce1a0c6c6cc7f1107e1cd608cce77",
+      "previous_S": "1.0836277974",
+      "published_cells_reproduced": 32,
+      "published_subset": 10000,
+      "published_subset_game_score": "2.1008000000",
+      "published_wins_Psi_minus": 3838,
+      "published_wins_Psi_plus": 3788,
+      "published_wins_both": 7626,
+      "run": "2016-06-14",
+      "sha256": "b24fb1693dfd14bc4d2b05df6bb23a53fc1e77b3d932c67668c2b7b9515bd84a",
+      "zip": "Bell_2016-06-14.zip"
+    }
+  ],
+  "supplement_checked": "arXiv:1611.04604v2, Tables S8 to S11"
+}

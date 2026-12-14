@@ -1,0 +1,46 @@
+\input{common.tex}
+\path[use as bounding box](-2,-1) rectangle (246,169);
+% Physical schedule: the record is not cyclic, the roles are.
+\foreach \x in {0,...,14}{
+  \pgfmathsetmacro{\xx}{32+14.2*\x}
+  \filldraw[draw=black!50,fill=white,line width=.6pt] (\xx,158) circle (2.3pt);
+}
+\foreach \x in {0,1,2,4,5,8,10}{
+  \fill[teal] (32+14.2*\x,158) circle (2.65pt);
+}
+\node[anchor=west,font=\sml] at (0,158) {slot};
+\draw[red,flow] (46.2,154) ..controls (68,134) and (136,134)..(159.8,154);
+\node[red,font=\sml,fill=white] at (103,140){$h=8$};
+\node[teal,font=\sml,anchor=west] at (166,141){$\bullet$ reference};
+\node[gray,font=\sml,anchor=west] at (166,131){$\circ$ test};
+\begin{scope}[shift={(32,25)}]
+ \draw[thinaxis] (0,102)--(0,0)--(210,0);
+ \foreach \h in {1,...,14}{
+  \draw[tick] (14.5*\h-4,0)--++(0,-2.7);
+  \node[below,font=\sml] at (14.5*\h-4,-2.8){$\h$};}
+ \foreach \v in {1.2,1.6,2.0,2.4,2.8}{
+  \pgfmathsetmacro{\yy}{60*(\v-1.15)}
+  \draw[tick] (0,\yy)--(-2.5,\yy);
+  \node[left,font=\sml] at (-2.6,\yy) {$\v$};}
+ \node[rotate=90] at (-23,52) {CHSH score $S_h$};
+ \node at (105,-19){lag $h$ (emissions)};
+ \draw[guide,gray] (0,51)--(210,51);
+ \node[gray,font=\sml,anchor=west,above right] at (5,52){local bound};
+ \input{score.tex}
+ \node[red,anchor=west,font=\sml] at (117,88){$2.569$};
+ \begin{scope}[shift={(18,68)}]
+  \draw[thinaxis] (0,36)--(0,0)--(68,0);
+  \foreach \x/\tx in {0/0.8,34/0.9,68/1}{
+   \draw[tick] (\x,0)--++(0,-1.7);
+   \node[below,font=\tinylabel] at (\x,-2){$\tx$};}
+  \foreach \v in {0,1}{
+   \draw[tick] (0,33*\v)--++(-2,0);
+   \node[left,font=\tinylabel] at (-2,33*\v){$\v$};}
+  \input{power.tex}
+  \node[font=\tinylabel,anchor=west] at (2,31){power};
+  \node[font=\sml,anchor=west] at (68,0){$v$};
+ \end{scope}
+ \node[blue,font=\sml] at (42,25){other lags};
+\end{scope}
+\end{tikzpicture}
+\end{document}

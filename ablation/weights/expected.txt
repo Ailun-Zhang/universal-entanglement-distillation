@@ -1,0 +1,12 @@
+single parity error: [0.000000024370, 0.000000024371]
+fast packet release upper limit: [0.000166352623, 0.000166352624]
+identity group acceptance: [0.105278107739, 0.105278107740]
+identity script mean: [5.791959765802, 5.792646297555]
+fast filter mean, all pilot lags: [0.000000000000, 0.026616419708]
+frozen mean Y times all-pass: [90.234041817798, 90.245150852037]
+mean normalized identity-weight drift: [0.000018645026, 0.000020350396]
+mean increase, raw release: [0.033309898898, 0.036545851514]
+mean increase, Y times all-pass: [0.033301554247, 0.036554196165]
+increase in P(Y>=36): [0.000011037642, 0.000012930978]
+increase in P(Y>=36 and all-pass): [0.000011036711, 0.000012931909]
+All rational comparisons passed.

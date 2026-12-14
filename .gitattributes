@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+
+# Keep the original bytes used by the control archives and replay records.
+controls/** -text
+encoded/Extensions/*.json -text

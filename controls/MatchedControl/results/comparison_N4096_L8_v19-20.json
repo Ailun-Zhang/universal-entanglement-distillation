@@ -1,0 +1,23 @@
+{
+  "N": 4096,
+  "L": 8,
+  "flip": "1/50",
+  "pair_visibility": "19/20",
+  "family_significance": "1/100",
+  "main_lag": {
+    "h": 8,
+    "trials": 1091,
+    "required_wins": 864,
+    "local_pointwise_tail": "0.0006376188166597028127193746183",
+    "ordered_if_true_lag_lower": "0.99395803038483003018315348749271919105",
+    "ordered_if_true_lag_upper": "0.99395803038483003018315348749271928039",
+    "shuffled_lower": "7.3627724959891540293876525526097410863E-15",
+    "shuffled_upper": "7.3627724959891540293876525526097428011E-15"
+  },
+  "shuffled_any_rejection_lower": "8.0280059107371796379000570982672138051E-15",
+  "shuffled_any_rejection_upper": "9.7606789822965168177113151043920351877E-14",
+  "shuffled_pair_correlation": "0.01114926739974661238241453514",
+  "ordered_mean_CHSH": 2.56877751469449,
+  "shuffled_mean_CHSH": 1.3577330035178798,
+  "precision": 38
+}

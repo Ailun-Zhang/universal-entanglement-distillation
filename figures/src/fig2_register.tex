@@ -1,0 +1,69 @@
+\input{common.tex}
+\path[use as bounding box] (-1,-53) rectangle (510,139);
+\tikzset{sq/.style={fill=white,draw=black,line width=.6pt,minimum size=13pt,font=\sml,inner sep=.1pt}}
+% Left: two measured references bracket one waiting target.
+\node[anchor=west] at (0,132){(a) \quad Phase reference};
+\foreach \xx/\t/\cc in {14/i/teal,62/i+\ell/blue,110/i+2\ell/teal}{
+   \node[above] at (\xx,95) {$\t$};
+   \draw[line width=.95pt,\cc] (\xx,87)--(\xx,70);
+   \fill[\cc] (\xx,87) circle(2.8pt);
+   \draw[draw=\cc,line width=1pt,fill=white] (\xx,70) circle(2.65pt);
+}
+\draw[thinaxis] (14,110)--++(0,2.5)--(110,112.5)--(110,110) (62,110)--(62,112.5);
+\node[teal] at (14,55) {$X,X$};
+\node[teal] at (110,55) {$X,X$};
+\node[blue] at (62,55) {hold};
+\draw[flow,teal] (14,47) --(14,38)--(40,38);
+\draw[flow,teal] (110,47)--(110,38)--(84,38);
+\node[font=\sml] at (62,38){agree?};
+\draw[flow,blue] (62,31)--(62,19);
+\node[blue] at (62,10) {correct and keep};
+\draw[black!25,thinaxis] (131,6)--(131,135);
+% The q=3 drawing uses P=XXI, Q=ZZX. Bob implements the conjugates.
+\node[anchor=west] at (143,132){(b) \quad Register check};
+\foreach \i in {0,1,2}{
+  \pgfmathsetmacro{\yy}{99-18*\i}
+  \draw[teal,line width=.88pt] (186,\yy)--(422,\yy);
+  \fill[teal] (186,\yy) circle (1.65pt);
+}
+\node[teal,align=right,anchor=east] at (180,81){$q$ stored\\qubits};
+\node[blue,anchor=east] at (180,34){data};
+\draw[blue,trace,-{Stealth[length=4pt,width=3.5pt]}] (186,34)--(365,34);
+\fill[blue] (186,34) circle(1.75pt);
+\foreach \xx in {225,277}{
+  \draw[thinaxis] (\xx,34)--(\xx,99);
+  \fill (\xx,34) circle (2.2pt);
+}
+\foreach \yy in {99,81}{
+   \node[sq] at (225,\yy) {$X$};
+   \node[sq] at (277,\yy) {$Z$};
+}
+\node[sq] at (277,63) {$X$};
+\foreach \xx in {251,303}{\node[sq] at (\xx,34){$H$};}
+\node[above] at (225,107){$P$};
+\node[above] at (277,107){$Q$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},line width=.6pt] (209,21)--(316,21);
+\node[font=\sml,below] at (262,13){repeat for each data pair};
+\foreach \yy in {99,81,63}{\node[fill=white] at (324,\yy){$\cdots$};}
+\draw[fill=teal!6,draw=teal,thinaxis] (343,56) rectangle (378,106);
+\node[align=center,font=\sml] at (360.5,81){random\\Clifford};
+\foreach \i in {0,1,2}{
+   \pgfmathsetmacro{\yy}{99-18*\i}
+   \fill[gray] (398,\yy+6.5) circle (1.35pt);
+   \draw[gray,line width=.8pt] (398,\yy+6.5)--(411,\yy+6.5)--(420,\yy+2.8);
+   \node[draw,fill=white,line width=.58pt,minimum width=21pt,minimum height=12pt,font=\sml] at (430,\yy){Bell};
+   \draw[flow] (441,\yy)--(452,\yy);
+}
+\node[above,font=\sml,align=center] at (405,108.3){closing pairs};
+\draw[decorate,decoration={brace,amplitude=4pt},line width=.6pt] (454,104)--(454,58);
+\node[align=left,anchor=west,font=\sml] at (461,81){compare\\with Bob};
+\node[blue,anchor=west,font=\sml] at (368,34){pending output};
+\draw[flow,red] (480,66)--(480,34)--(439,34);
+\node[red,font=\sml,anchor=west] at (482,48){flag};
+\draw[black!23,thinaxis] (0,-1)--(509,-1);
+\node[anchor=west] at (0,-13){(c) \quad Next choice};
+\node[anchor=west,font=\sml] at (0,-28){pairs released $Y_t$};
+\node[anchor=west,font=\sml] at (0,-45){$\Pr(\mathcal F)$};
+\input{feedback.tex}
+\end{tikzpicture}
+\end{document}

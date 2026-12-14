@@ -1,0 +1,4 @@
+case,N,lag_frames,group_frames,lag_pairs,group_pairs,bad
+trigger,4096,3,1,598,0,0
+switching,65536,33,31,4906,0,0
+longer,100000,38,31,11275,0,0

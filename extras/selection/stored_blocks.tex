@@ -1,0 +1,87 @@
+\input{common.tex}
+\path[use as bounding box](-1,0) rectangle (510,126);
+% One possible sequence. Each code acts on a fresh tile, using no stored pairs.
+\newcommand{\tile}[4]{%
+ \begin{scope}[shift={(#1,0)}]
+  \pgfmathsetmacro{\a}{3.55*#2}
+  \pgfmathsetmacro{\lft}{-\a+1.25}
+  \pgfmathsetmacro{\rgt}{\a-1.25}
+  \foreach \i in {1,...,#2}{
+    \pgfmathsetmacro{\xt}{-\a+3.55+7.1*(\i-1)}
+    \draw[line width=.6pt,black!72] (\xt,106)--(\xt,98.7);
+    \fill (\xt,106) circle (1.45pt);
+    \draw[line width=.72pt,fill=white] (\xt,98.7) circle (1.3pt);
+  }
+  \path[fill=#3!9,draw=#3,line width=.72pt] (\lft,94) -- (\rgt,94) -- (4.5,83) --(-4.5,83) --cycle;
+  \node[#3,font=\sml] at (0,89){$#4$};
+  \end{scope}
+}
+\newcommand{\pair}[3]{%
+  \draw[#3,line width=.8pt] (#1,#2)--++(0,-6.5);
+  \fill[#3] (#1,#2) circle (1.68pt);
+  \draw[line width=.82pt,draw=#3,fill=white] (#1,#2-6.5) circle (1.46pt);
+}
+\newcommand{\duo}[3]{\pair{#1-3}{#2}{#3}\pair{#1+3}{#2}{#3}}
+\foreach \x/\t in {78/1,181/2,284/3,387/4}{
+ \draw[thinaxis] (\x-42,110)--(\x-42,113)--(\x+42,113)--(\x+42,110);
+ \node[above] at (\x,114) {block $\t$};
+}
+\node[anchor=east,font=\sml] at (29,106){Alice};
+\node[anchor=east,font=\sml] at (29,98){Bob};
+\foreach \x in {78,387}{
+ \foreach \i in {-1.5,-.5,.5,1.5}{
+  \pgfmathsetmacro{\c}{\x+21.3*\i}
+  \tile{\c}{3}{blue}{1}
+ }
+}
+\foreach \x in {181,284}{
+ \foreach \i in {-1,0,1}{
+  \pgfmathsetmacro{\c}{\x+28.4*\i}
+  \tile{\c}{4}{teal}{2}
+ }
+}
+\foreach \x in {46.05,88.65,109.95,255.6,312.4}{\duo{\x}{77}{black!24}}
+\foreach \i in {-1,0,1}{
+ \pgfmathsetmacro{\x}{181+28.4*\i}
+ \duo{\x}{77}{teal}
+ \draw[flow,black!58] (\x,65)--(\x,56)--(187+22*\i,36);
+ \duo{187+22*\i}{31}{teal}
+}
+\foreach \i in {-1.5,-.5,.5,1.5}{
+ \pgfmathsetmacro{\x}{387+21.3*\i}
+ \duo{\x}{77}{blue}
+ \draw[flow,black!58] (\x,65)--(\x,56)--(382+17*\i,36);
+ \duo{382+17*\i}{31}{blue}
+}
+\duo{67.35}{77}{blue}
+\duo{284}{77}{teal}
+\foreach \x/\s/\v in {67.35/-/1,284/+/0}{
+ \draw[red,line width=1pt] (\x,73.7) circle (9pt);
+ \node[font=\sml,red,below] at (\x,63){$(+,\s)$};
+ \node[font=\sml,below] at (\x,52){test, $X=\v$};
+}
+\draw[flow,red] (79,72) .. controls (112,57) and (130,66) .. (130,95);
+\node[red,font=\sml] at (113,56){$w_1\!\downarrow$};
+\draw[flow,red] (296,72) .. controls (318,57) and (335,66) .. (335,95);
+\node[red,font=\sml] at (319,56){$w_2\!\uparrow$};
+\node[font=\sml,anchor=east] at (145,48){keep};
+\node[font=\sml,anchor=west] at (426,48){keep};
+\node at (449,102){$\cdots$};
+\draw[flow] (462,102)--(506,102);
+\node[font=\sml] at (482,110){time};
+\node at (284,28){$\cdots$};
+\node at (426,28){$\cdots$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},line width=.57pt] (153,20)--(431,20);
+\node[below] at (292,14.5){$M$ stored pairs};
+\node[anchor=east,font=\sml] at (143,27.5){data};
+\draw[flow] (436,27.8)--(476,27.8);
+\node[above,font=\sml] at (456,30){hash};
+\node[below,font=\sml] at (456,25.8){$M-Y$};
+\node[below,font=\sml] at (456,16.8){checks};
+\pair{481}{31}{black}
+\node at (491.5,28){$\cdots$};
+\pair{502}{31}{black}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},line width=.57pt] (479,20)--(505,20);
+\node[below] at (487,14.5){$Y$ pairs};
+\end{tikzpicture}
+\end{document}

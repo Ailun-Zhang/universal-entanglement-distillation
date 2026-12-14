@@ -1,0 +1,9 @@
+design,seed,estimated_lag,released,bad,measured_pairs,local_readout_bits,local_entanglers
+blind,2503,8,698,0,326,2934,16688
+short,2503,8,731,0,293,2637,17480
+phase,2503,8,624,0,400,3600,15211
+mixed,2503,8,271,0,732,6588,24923
+local32,2503,8,61,0,643,5787,3044
+register,2503,8,192,0,768,6912,4774
+remix,2503,8,192,0,768,6912,24021
+single,2503,8,100,0,836,836,4012
